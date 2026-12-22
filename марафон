@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 Новогодний марафон — 3 класс</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:linear-gradient(135deg,#0b1a2e,#3d7ab5); min-height:100vh; padding:20px; }
+  .container { max-width:900px; margin:0 auto; background:rgba(255,255,255,.96); border-radius:24px; padding:30px 35px; box-shadow:0 20px 60px rgba(0,0,0,.4); }
+  h1 { text-align:center; font-size:26px; color:#1a3a5c; margin-bottom:6px; }
+  .subtitle { text-align:center; color:#4a6a8a; font-size:15px; margin-bottom:26px; font-style:italic; }
+  .day-block { margin-bottom:26px; border-left:5px solid #3d7ab5; background:#f0f6fc; border-radius:0 16px 16px 0; padding:16px; }
+  .day-title { font-size:18px; font-weight:700; color:#1a3a5c; margin-bottom:12px; }
+  .question { margin-bottom:14px; padding:12px 14px; background:#fff; border-radius:12px; border:1px solid #dce8f2; }
+  .question p { font-size:15px; margin-bottom:10px; font-weight:600; color:#1e3a5f; }
+  .options { display:flex; flex-wrap:wrap; gap:10px; }
+  .option { display:flex; align-items:center; gap:6px; padding:8px 16px; background:#eaf2fa; border-radius:10px; cursor:pointer; border:2px solid transparent; font-size:15px; transition:.2s; }
+  .option:hover { background:#d4e4f5; border-color:#8ab8e0; }
+  .option input { accent-color:#3d7ab5; cursor:pointer; }
+  .option.correct-option { background:#d4f5e0 !important; border-color:#2e8b57 !important; }
+  .option.incorrect-option { background:#fde8e8 !important; border-color:#d9534f !important; }
+  .input-group { display:flex; align-items:center; gap:10px; margin-top:4px; }
+  .input-group label { font-size:14px; color:#4a6a8a; font-weight:500; white-space:nowrap; }
+  .input-group input[type=text] { flex:1; max-width:340px; padding:9px 14px; border:2px solid #c5d9eb; border-radius:10px; font-size:15px; background:#fafdff; }
+  .input-group input.correct-input { border-color:#2e8b57; background:#eafaf1; }
+  .input-group input.incorrect-input { border-color:#d9534f; background:#fdf0ef; }
+  .feedback { font-size:13px; margin-top:8px; font-weight:500; padding:6px 10px; border-radius:8px; display:none; }
+  .feedback.show { display:block; }
+  .feedback.correct-text { color:#1a5a3a; background:#eafaf1; border-left:3px solid #2e8b57; }
+  .feedback.incorrect-text { color:#8a1a1a; background:#fdf0ef; border-left:3px solid #d9534f; }
+  .btn-check { display:block; margin:28px auto 8px; padding:16px 50px; background:linear-gradient(135deg,#3d7ab5,#2b5a8a); color:#fff; border:none; border-radius:50px; font-size:20px; font-weight:700; cursor:pointer; box-shadow:0 6px 20px rgba(61,122,181,.4); transition:.3s; }
+  .btn-check:hover { transform:translateY(-2px); }
+  .result-box { margin-top:22px; padding:24px; border-radius:18px; text-align:center; font-weight:700; display:none; animation:fadeIn .4s ease; }
+  .result-box.show { display:block; }
+  .excellent { background:#d4f5e0; color:#1a5a3a; border:2px solid #2e8b57; }
+  .good { background:#e8f0fe; color:#1a3a6a; border:2px solid #3d7ab5; }
+  .okay { background:#fff5d6; color:#7a5a00; border:2px solid #d4a017; }
+  .poor { background:#fde8e8; color:#8a1a1a; border:2px solid #d9534f; }
+  .result-box .score { font-size:42px; display:block; }
+  .result-box .percent { font-size:24px; display:block; margin:4px 0 8px; }
+  .result-box .message { font-size:18px; font-weight:500; }
+  @keyframes fadeIn { from{opacity:0; transform:translateY(15px);} to{opacity:1; transform:translateY(0);} }
+  .reset-btn { display:none; margin:14px auto 0; padding:12px 30px; background:#eaf2fa; color:#1a3a5c; border:2px solid #3d7ab5; border-radius:50px; font-size:16px; font-weight:600; cursor:pointer; }
+  .reset-btn.show { display:block; }
+  @media (max-width:600px) { .container{padding:18px 14px;} .options{flex-direction:column;} .input-group{flex-direction:column;align-items:stretch;} }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>🎄 Новогодний марафон 🎄</h1>
+  <div class="subtitle">3 класс · 25 заданий</div>
+
+  <form id="quizForm" onsubmit="return false;">
+    <!-- 1-5 -->
+    <div class="day-block">
+      <div class="day-title">❄️ День 1. Снежная орфография</div>
+      <div class="question"><p>1. Вставь букву: сн_жинка</p><div class="options">
+        <label class="option"><input type="radio" name="q1" value="а"> а</label><label class="option"><input type="radio" name="q1" value="е"> е</label><label class="option"><input type="radio" name="q1" value="и"> и</label><label class="option"><input type="radio" name="q1" value="о"> о</label>
+      </div><div class="feedback" id="fb1"></div></div>
+      <div class="question"><p>2. Проверочное слово к «л_дяной»?</p><div class="options">
+        <label class="option"><input type="radio" name="q2" value="лёд"> лёд</label><label class="option"><input type="radio" name="q2" value="ледник"> ледник</label><label class="option"><input type="radio" name="q2" value="льдина"> льдина</label><label class="option"><input type="radio" name="q2" value="ледок"> ледок</label>
+      </div><div class="feedback" id="fb2"></div></div>
+      <div class="question"><p>3. Вставь букву: з_мой</p><div class="options">
+        <label class="option"><input type="radio" name="q3" value="е"> е</label><label class="option"><input type="radio" name="q3" value="и"> и</label><label class="option"><input type="radio" name="q3" value="а"> а</label><label class="option"><input type="radio" name="q3" value="я"> я</label>
+      </div><div class="feedback" id="fb3"></div></div>
+      <div class="question"><p>4. Найди слово с ошибкой:</p><div class="options">
+        <label class="option"><input type="radio" name="q4" value="холодный"> холодный</label><label class="option"><input type="radio" name="q4" value="висёлый"> висёлый</label><label class="option"><input type="radio" name="q4" value="снежинка"> снежинка</label><label class="option"><input type="radio" name="q4" value="морозный"> морозный</label>
+      </div><div class="feedback" id="fb4"></div></div>
+      <div class="question"><p>5. Проверочное слово к «х_лодный»:</p><div class="input-group">
+        <label>Ответ:</label><input type="text" id="q5" placeholder="Впиши...">
+      </div><div class="feedback" id="fb5"></div></div>
+    </div>
+
+    <!-- 6-10 -->
+    <div class="day-block">
+      <div class="day-title">❄️ День 2. Морозная морфология</div>
+      <div class="question"><p>6. Имя существительное:</p><div class="options">
+        <label class="option"><input type="radio" name="q6" value="пушистый"> пушистый</label><label class="option"><input type="radio" name="q6" value="падает"> падает</label><label class="option"><input type="radio" name="q6" value="ёлка"> ёлка</label><label class="option"><input type="radio" name="q6" value="блестит"> блестит</label>
+      </div><div class="feedback" id="fb6"></div></div>
+      <div class="question"><p>7. Имя прилагательное:</p><div class="options">
+        <label class="option"><input type="radio" name="q7" value="снег"> снег</label><label class="option"><input type="radio" name="q7" value="нарядная"> нарядная</label><label class="option"><input type="radio" name="q7" value="рисует"> рисует</label><label class="option"><input type="radio" name="q7" value="мороз"> мороз</label>
+      </div><div class="feedback" id="fb7"></div></div>
+      <div class="question"><p>8. Глагол:</p><div class="options">
+        <label class="option"><input type="radio" name="q8" value="холодный"> холодный</label><label class="option"><input type="radio" name="q8" value="снежинка"> снежинка</label><label class="option"><input type="radio" name="q8" value="блестит"> блестит</label><label class="option"><input type="radio" name="q8" value="зимний"> зимний</label>
+      </div><div class="feedback" id="fb8"></div></div>
+      <div class="question"><p>9. Род слова «метель»:</p><div class="options">
+        <label class="option"><input type="radio" name="q9" value="мужской"> мужской</label><label class="option"><input type="radio" name="q9" value="женский"> женский</label><label class="option"><input type="radio" name="q9" value="средний"> средний</label>
+      </div><div class="feedback" id="fb9"></div></div>
+      <div class="question"><p>10. Прилагательное к слову «снег»:</p><div class="input-group">
+        <label>Ответ:</label><input type="text" id="q10" placeholder="Например: белый">
+      </div><div class="feedback" id="fb10"></div></div>
+    </div>
+
+    <!-- 11-15 -->
+    <div class="day-block">
+      <div class="day-title">❄️ День 3. Вьюжная фонетика</div>
+      <div class="question"><p>11. Сколько букв в слове «ёлка»?</p><div class="options">
+        <label class="option"><input type="radio" name="q11" value="3"> 3</label><label class="option"><input type="radio" name="q11" value="4"> 4</label><label class="option"><input type="radio" name="q11" value="5"> 5</label>
+      </div><div class="feedback" id="fb11"></div></div>
+      <div class="question"><p>12. Сколько звуков в слове «ёлка»?</p><div class="options">
+        <label class="option"><input type="radio" name="q12" value="3"> 3</label><label class="option"><input type="radio" name="q12" value="4"> 4</label><label class="option"><input type="radio" name="q12" value="5"> 5</label>
+      </div><div class="feedback" id="fb12"></div></div>
+      <div class="question"><p>13. Звуков больше, чем букв:</p><div class="options">
+        <label class="option"><input type="radio" name="q13" value="коньки"> коньки</label><label class="option"><input type="radio" name="q13" value="ёжик"> ёжик</label><label class="option"><input type="radio" name="q13" value="пальто"> пальто</label><label class="option"><input type="radio" name="q13" value="санки"> санки</label>
+      </div><div class="feedback" id="fb13"></div></div>
+      <div class="question"><p>14. Все согласные мягкие:</p><div class="options">
+        <label class="option"><input type="radio" name="q14" value="сани"> сани</label><label class="option"><input type="radio" name="q14" value="зима"> зима</label><label class="option"><input type="radio" name="q14" value="метель"> метель</label><label class="option"><input type="radio" name="q14" value="снег"> снег</label>
+      </div><div class="feedback" id="fb14"></div></div>
+      <div class="question"><p>15. Слово с непроизносимой согласной:</p><div class="input-group">
+        <label>Ответ:</label><input type="text" id="q15" placeholder="Например: солнце">
+      </div><div class="feedback" id="fb15"></div></div>
+    </div>
+
+    <!-- 16-20 -->
+    <div class="day-block">
+      <div class="day-title">❄️ День 4. Ледяная лексика</div>
+      <div class="question"><p>16. Вставь букву: к_ньки</p><div class="options">
+        <label class="option"><input type="radio" name="q16" value="а"> а</label><label class="option"><input type="radio" name="q16" value="о"> о</label><label class="option"><input type="radio" name="q16" value="е"> е</label><label class="option"><input type="radio" name="q16" value="и"> и</label>
+      </div><div class="feedback" id="fb16"></div></div>
+      <div class="question"><p>17. Вставь букву: д_кабрь</p><div class="options">
+        <label class="option"><input type="radio" name="q17" value="е"> е</label><label class="option"><input type="radio" name="q17" value="и"> и</label><label class="option"><input type="radio" name="q17" value="я"> я</label><label class="option"><input type="radio" name="q17" value="ю"> ю</label>
+      </div><div class="feedback" id="fb17"></div></div>
+      <div class="question"><p>18. Антоним к слову «холодный»:</p><div class="options">
+        <label class="option"><input type="radio" name="q18" value="морозный"> морозный</label><label class="option"><input type="radio" name="q18" value="тёплый"> тёплый</label><label class="option"><input type="radio" name="q18" value="ледяной"> ледяной</label><label class="option"><input type="radio" name="q18" value="студёный"> студёный</label>
+      </div><div class="feedback" id="fb18"></div></div>
+      <div class="question"><p>19. Антоним к слову «день»:</p><div class="options">
+        <label class="option"><input type="radio" name="q19" value="утро"> утро</label><label class="option"><input type="radio" name="q19" value="вечер"> вечер</label><label class="option"><input type="radio" name="q19" value="ночь"> ночь</label><label class="option"><input type="radio" name="q19" value="сутки"> сутки</label>
+      </div><div class="feedback" id="fb19"></div></div>
+      <div class="question"><p>20. Синоним к слову «метель»:</p><div class="input-group">
+        <label>Ответ:</label><input type="text" id="q20" placeholder="Например: вьюга">
+      </div><div class="feedback" id="fb20"></div></div>
+    </div>
+
+    <!-- 21-25 -->
+    <div class="day-block">
+      <div class="day-title">❄️ День 5. Новогодний финал</div>
+      <div class="question"><p>21. Подлежащее в предложении: «На ветках ели лежит пушистый снег»</p><div class="options">
+        <label class="option"><input type="radio" name="q21" value="пушистый"> пушистый</label><label class="option"><input type="radio" name="q21" value="снег"> снег</label><label class="option"><input type="radio" name="q21" value="ветках"> ветках</label><label class="option"><input type="radio" name="q21" value="ели"> ели</label>
+      </div><div class="feedback" id="fb21"></div></div>
+      <div class="question"><p>22. Сказуемое в этом предложении:</p><div class="options">
+        <label class="option"><input type="radio" name="q22" value="пушистый"> пушистый</label><label class="option"><input type="radio" name="q22" value="снег"> снег</label><label class="option"><input type="radio" name="q22" value="лежит"> лежит</label><label class="option"><input type="radio" name="q22" value="ели"> ели</label>
+      </div><div class="feedback" id="fb22"></div></div>
+      <div class="question"><p>23. Правильное оформление предложения:</p><div class="options">
+        <label class="option"><input type="radio" name="q23" value="на ветках ели лежит пушистый снег"> на ветках ели лежит пушистый снег</label>
+        <label class="option"><input type="radio" name="q23" value="На ветках ели лежит пушистый снег."> На ветках ели лежит пушистый снег.</label>
+        <label class="option"><input type="radio" name="q23" value="На ветках ели лежит пушистый снег"> На ветках ели лежит пушистый снег</label>
+        <label class="option"><input type="radio" name="q23" value="на ветках ели лежит пушистый снег."> на ветках ели лежит пушистый снег.</label>
+      </div><div class="feedback" id="fb23"></div></div>
+      <div class="question"><p>24. Впиши пропущенную букву: сн_жинка</p><div class="input-group">
+        <label>Ответ:</label><input type="text" id="q24" placeholder="Буква" maxlength="2">
+      </div><div class="feedback" id="fb24"></div></div>
+      <div class="question"><p>25. Поздравление с Новым годом:</p><div class="input-group">
+        <label>Ответ:</label><input type="text" id="q25" placeholder="Напиши предложение">
+      </div><div class="feedback" id="fb25"></div></div>
+    </div>
+  </form>
+
+  <button class="btn-check" id="checkBtn" type="button">✅ Проверить</button>
+  <div class="result-box" id="resultBox"></div>
+  <button class="reset-btn" id="resetBtn" type="button">🔄 Пройти заново</button>
+</div>
+
+<script>
+var answers = {
+  1: {t:'r', a:'е'}, 2: {t:'r', a:'лёд'}, 3: {t:'r', a:'и'}, 4: {t:'r', a:'висёлый'}, 5: {t:'t', a:['холод','холодный','холодок','холода']},
+  6: {t:'r', a:'ёлка'}, 7: {t:'r', a:'нарядная'}, 8: {t:'r', a:'блестит'}, 9: {t:'r', a:'женский'}, 10: {t:'t', a:['пушистый','белый','холодный','мокрый','легкий','лёгкий','блестящий','серебристый','искристый','мягкий','свежий','зимний','первый','чистый','снежный','рыхлый','сухой','крупный','мелкий','белоснежный']},
+  11: {t:'r', a:'4'}, 12: {t:'r', a:'5'}, 13: {t:'r', a:'ёжик'}, 14: {t:'r', a:'метель'}, 15: {t:'t', a:['солнце','звёздный','звездный','здравствуй','праздник','сердце','лестница','местность','поздний','счастливый','радостный','грустный']},
+  16: {t:'r', a:'о'}, 17: {t:'r', a:'е'}, 18: {t:'r', a:'тёплый'}, 19: {t:'r', a:'ночь'}, 20: {t:'t', a:['вьюга','пурга','буран','метелица','завируха']},
+  21: {t:'r', a:'снег'}, 22: {t:'r', a:'лежит'}, 23: {t:'r', a:'На ветках ели лежит пушистый снег.'}, 24: {t:'t', a:['е']}, 25: {t:'t', a:null}
+};
+
+function norm(str) {
+  return String(str).toLowerCase().trim().replace(/ё/g,'е').replace(/\s+/g,' ').replace(/[.,!?;:]/g,'');
+}
+
+document.getElementById('checkBtn').onclick = function() {
+  var score = 0;
+
+  for (var i = 1; i <= 25; i++) {
+    var q = answers[i];
+    if (q.t === 'r') {
+      if (!document.querySelector('input[name="q'+i+'"]:checked')) {
+        alert('Пожалуйста, ответьте на все вопросы. Не отвечен вопрос №' + i);
+        return;
+      }
+    } else {
+      if (document.getElementById('q'+i).value.trim() === '') {
+        alert('Пожалуйста, ответьте на все вопросы. Не отвечен вопрос №' + i);
+        return;
+      }
+    }
+  }
+
+  document.querySelectorAll('.option').forEach(function(el){ el.classList.remove('correct-option','incorrect-option'); });
+  document.querySelectorAll('input[type="text"]').forEach(function(el){ el.classList.remove('correct-input','incorrect-input'); });
+  document.querySelectorAll('.feedback').forEach(function(el){ el.className = 'feedback'; el.innerHTML = ''; });
+
+  for (var j = 1; j <= 25; j++) {
+    var cq = answers[j];
+    var fb = document.getElementById('fb'+j);
+    var isCorrect = false;
+
+    if (cq.t === 'r') {
+      var sel = document.querySelector('input[name="q'+j+'"]:checked');
+      var userVal = sel.value;
+      isCorrect = (userVal === cq.a);
+      
+      document.querySelectorAll('input[name="q'+j+'"]').forEach(function(inp){
+        var lbl = inp.closest('.option');
+        if (inp.value === cq.a) lbl.classList.add('correct-option');
+        else if (inp.checked && !isCorrect) lbl.classList.add('incorrect-option');
+      });
+
+      if (isCorrect) {
+        score++;
+        fb.className = 'feedback show correct-text';
+        fb.innerHTML = '✅ Верно!';
+      } else {
+        fb.className = 'feedback show incorrect-text';
+        fb.innerHTML = '❌ Неверно. Правильный ответ: «' + cq.a + '»';
+      }
+    } else {
+      var inputEl = document.getElementById('q'+j);
+      var userText = inputEl.value.trim();
+
+      if (cq.a === null) {
+        isCorrect = userText.split(/\s+/).filter(function(w){ return w.length > 0; }).length >= 3;
+      } else {
+        var nUser = norm(userText);
+        isCorrect = cq.a.some(function(ans){ return norm(ans) === nUser; });
+      }
+
+      if (isCorrect) {
+        score++;
+        inputEl.classList.add('correct-input');
+        fb.className = 'feedback show correct-text';
+        fb.innerHTML = '✅ Верно!';
+      } else {
+        inputEl.classList.add('incorrect-input');
+        fb.className = 'feedback show incorrect-text';
+        fb.innerHTML = '❌ Неверно. ' + (cq.a ? 'Правильный ответ: «' + cq.a[0] + '»' : '');
+      }
+    }
+  }
+
+  var percent = Math.round((score / 25) * 100);
+  var rBox = document.getElementById('resultBox');
+  rBox.className = 'result-box show';
+
+  if (percent >= 90) { rBox.classList.add('excellent'); rBox.innerHTML = '<span class="score">'+score+' / 25</span><span class="percent">'+percent+'%</span><div class="message">🥇 «Снежный Гуру»</div>'; }
+  else if (percent >= 70) { rBox.classList.add('good'); rBox.innerHTML = '<span class="score">'+score+' / 25</span><span class="percent">'+percent+'%</span><div class="message">🥈 «Морозный Знаток»</div>'; }
+  else if (percent >= 50) { rBox.classList.add('okay'); rBox.innerHTML = '<span class="score">'+score+' / 25</span><span class="percent">'+percent+'%</span><div class="message">🥉 «Ледяной Эрудит»</div>'; }
+  else { rBox.classList.add('poor'); rBox.innerHTML = '<span class="score">'+score+' / 25</span><span class="percent">'+percent+'%</span><div class="message">❄️ «Снежинка-старайся»</div>'; }
+
+  rBox.scrollIntoView({behavior:'smooth', block:'center'});
+  document.getElementById('resetBtn').classList.add('show');
+};
+
+document.getElementById('resetBtn').onclick = function() {
+  location.reload();
+};
+</script>
+</body>
+</html>
